@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Финансы</string>
+    <string name="nav_subtitle">Личные финансы под контролем</string>
+    <string name="nav_section_tools">Инструменты</string>
+
+    <!-- Навигация -->
+    <string name="nav_home">Главная</string>
+    <string name="nav_expenses">Расходы</string>
+    <string name="nav_income">Доходы</string>
+    <string name="nav_budget">Бюджет</string>
+    <string name="nav_goals">Цели</string>
+    <string name="nav_accounts">Счета и накопления</string>
+    <string name="nav_analytics">Аналитика</string>
+    <string name="nav_forecast">Прогноз</string>
+    <string name="nav_converter">Конвертер валют</string>
+    <string name="nav_settings">Настройки</string>
+
+    <!-- Общее -->
+    <string name="add">Добавить</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+    <string name="delete">Удалить</string>
+    <string name="deleted">Удалено</string>
+    <string name="undo">Отменить</string>
+    <string name="required">Обязательное поле</string>
+    <string name="invalid_number">Введите корректное число</string>
+    <string name="empty_hint">Пока ничего нет.\nНажмите «Добавить», чтобы создать первую запись</string>
+    <string name="hint_title">Название</string>
+    <string name="hint_amount">Сумма</string>
+    <string name="hint_category">Категория</string>
+    <string name="hint_date">Дата</string>
+    <string name="hint_currency">Валюта</string>
+
+    <!-- Главная -->
+    <string name="home_total_balance">Общий баланс</string>
+    <string name="home_savings_fmt">В том числе накопления: %1$s</string>
+    <string name="home_income_month">Доходы в месяц</string>
+    <string name="home_unpaid">Предстоящие расходы</string>
+    <string name="home_budget">Бюджет месяца</string>
+    <string name="home_budget_empty">Лимиты ещё не заданы</string>
+    <string name="home_next_payment">Ближайший платёж</string>
+    <string name="home_no_payments">Нет запланированных расходов</string>
+    <string name="home_goal">Финансовая цель</string>
+    <string name="home_no_goals">Активных целей пока нет</string>
+    <string name="home_quick_actions">Быстрые действия</string>
+    <string name="quick_converter">Конвертер</string>
+    <string name="quick_analytics">Аналитика</string>
+    <string name="quick_forecast">Прогноз</string>
+    <string name="quick_accounts">Счета</string>
+
+    <!-- Расходы -->
+    <string name="expenses_planned_total">Ожидает оплаты</string>
+    <string name="expense_new">Новый расход</string>
+    <string name="expense_edit">Редактирование расхода</string>
+
+    <!-- Доходы -->
+    <string name="income_total">Доходы в месяц</string>
+    <string name="income_new">Новый источник дохода</string>
+    <string name="income_edit">Редактирование источника</string>
+    <string name="hint_source_name">Источник дохода</string>
+    <string name="per_month">в месяц</string>
+
+    <!-- Бюджет -->
+    <string name="budget_total_limit">Лимиты на месяц</string>
+    <string name="budget_total_spent">Потрачено</string>
+    <string name="budget_new">Новый лимит</string>
+    <string name="budget_edit">Редактирование лимита</string>
+    <string name="hint_limit">Лимит на месяц</string>
+    <string name="budget_spent_fmt">%1$s из %2$s</string>
+    <string name="budget_over">Лимит превышен</string>
+
+    <!-- Цели -->
+    <string name="goals_total_saved">Накоплено</string>
+    <string name="goals_total_target">Нужно всего</string>
+    <string name="goal_new">Новая цель</string>
+    <string name="goal_edit">Редактирование цели</string>
+    <string name="hint_goal_title">Цель</string>
+    <string name="hint_target">Нужная сумма</string>
+    <string name="hint_saved">Уже накоплено</string>
+    <string name="hint_deadline">Срок</string>
+    <string name="goal_progress_fmt">%1$s из %2$s (%3$d%%)</string>
+    <string name="goal_deadline_fmt">До %1$s</string>
+
+    <!-- Счета -->
+    <string name="accounts_total">Всего средств</string>
+    <string name="accounts_savings">Накопления</string>
+    <string name="account_new">Новый счёт</string>
+    <string name="account_edit">Редактирование счёта</string>
+    <string name="hint_account_name">Название счёта</string>
+    <string name="hint_balance">Баланс</string>
+    <string name="switch_savings">Накопительный счёт</string>
+    <string name="chip_savings">Накопления</string>
+
+    <!-- Аналитика -->
+    <string name="analytics_period">Текущий месяц</string>
+    <string name="analytics_income">Доходы</string>
+    <string name="analytics_expenses">Расходы</string>
+    <string name="analytics_net">Остаток за месяц</string>
+    <string name="analytics_by_category">Расходы по категориям</string>
+    <string name="analytics_empty">В этом месяце расходов нет</string>
+
+    <!-- Прогноз -->
+    <string name="forecast_intro">Прогноз баланса на 6 месяцев: текущие средства + доходы − неоплаченные плановые расходы.</string>
+    <string name="forecast_change_fmt">Доходы %1$s · Расходы %2$s</string>
+
+    <!-- Конвертер -->
+    <string name="converter_from">Из</string>
+    <string name="converter_to">В</string>
+    <string name="converter_swap">Поменять валюты местами</string>
+    <string name="converter_result">Результат</string>
+    <string name="converter_rate_fmt">1 %1$s = %2$s %3$s</string>
+    <string name="converter_rates_note">Курсы пока локальные (приблизительные). Обновление через сервис валютных курсов будет подключено позже.</string>
+    <string name="converter_refresh">Обновить курсы</string>
+    <string name="converter_refresh_stub">Загрузка курсов из сети ещё не подключена</string>
+
+    <!-- Настройки -->
+    <string name="settings_theme">Тема оформления</string>
+    <string name="theme_system">Система</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="settings_about">О приложении</string>
+    <string name="settings_about_text">Учёт расходов, доходов, бюджета и финансовых целей. Данные хранятся локально на устройстве.</string>
+</resources>

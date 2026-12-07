@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.financeapp.ui.home.HomeFragment"
+        android:label="@string/nav_home">
+        <action android:id="@+id/action_home_to_expenses" app:destination="@id/expensesFragment" />
+        <action android:id="@+id/action_home_to_income" app:destination="@id/incomeFragment" />
+        <action android:id="@+id/action_home_to_budget" app:destination="@id/budgetFragment" />
+        <action android:id="@+id/action_home_to_goals" app:destination="@id/goalsFragment" />
+        <action android:id="@+id/action_home_to_accounts" app:destination="@id/accountsFragment" />
+        <action android:id="@+id/action_home_to_analytics" app:destination="@id/analyticsFragment" />
+        <action android:id="@+id/action_home_to_forecast" app:destination="@id/forecastFragment" />
+        <action android:id="@+id/action_home_to_converter" app:destination="@id/converterFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/expensesFragment"
+        android:name="com.example.financeapp.ui.expenses.ExpensesFragment"
+        android:label="@string/nav_expenses" />
+    <fragment android:id="@+id/incomeFragment"
+        android:name="com.example.financeapp.ui.income.IncomeFragment"
+        android:label="@string/nav_income" />
+    <fragment android:id="@+id/budgetFragment"
+        android:name="com.example.financeapp.ui.budget.BudgetFragment"
+        android:label="@string/nav_budget" />
+    <fragment android:id="@+id/goalsFragment"
+        android:name="com.example.financeapp.ui.goals.GoalsFragment"
+        android:label="@string/nav_goals" />
+    <fragment android:id="@+id/accountsFragment"
+        android:name="com.example.financeapp.ui.accounts.AccountsFragment"
+        android:label="@string/nav_accounts" />
+    <fragment android:id="@+id/analyticsFragment"
+        android:name="com.example.financeapp.ui.analytics.AnalyticsFragment"
+        android:label="@string/nav_analytics" />
+    <fragment android:id="@+id/forecastFragment"
+        android:name="com.example.financeapp.ui.forecast.ForecastFragment"
+        android:label="@string/nav_forecast" />
+    <fragment android:id="@+id/converterFragment"
+        android:name="com.example.financeapp.ui.converter.ConverterFragment"
+        android:label="@string/nav_converter" />
+    <fragment android:id="@+id/settingsFragment"
+        android:name="com.example.financeapp.ui.settings.SettingsFragment"
+        android:label="@string/nav_settings" />
+</navigation>

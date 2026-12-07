@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/converterFragment" android:icon="@drawable/ic_converter"
+        android:title="@string/nav_converter" app:showAsAction="ifRoom" />
+    <item android:id="@+id/analyticsFragment" android:icon="@drawable/ic_analytics"
+        android:title="@string/nav_analytics" app:showAsAction="ifRoom" />
+    <item android:id="@+id/forecastFragment" android:icon="@drawable/ic_forecast"
+        android:title="@string/nav_forecast" app:showAsAction="ifRoom" />
+    <item android:id="@+id/settingsFragment" android:icon="@drawable/ic_settings"
+        android:title="@string/nav_settings" app:showAsAction="never" />
+</menu>
