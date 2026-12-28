@@ -15,7 +15,7 @@ import com.example.financeapp.util.Fmt
 class HomeViewModel(app: Application) : AndroidViewModel(app) {
     private val repo = getApplication<FinanceApp>().repository
 
-    private val accounts = repo.accounts.observeAll().asLiveData()
+    private val accounts = repo.accountsWithRates.asLiveData() // пересчёт при обновлении курсов
     private val incomes = repo.incomes.observeAll().asLiveData()
     private val expenses = repo.expenses.observeAll().asLiveData()
     private val goals = repo.goals.observeAll().asLiveData()
