@@ -12,11 +12,15 @@ import com.example.financeapp.data.CurrencyRates
 import kotlinx.coroutines.launch
 
 class AccountsViewModel(app: Application) : AndroidViewModel(app) {
-    private val dao = getApplication<FinanceApp>().repository.accounts
+    private val repo = getApplication<FinanceApp>().repository
+    private val dao = repo.accounts
 
     val accounts: LiveData<List<Account>> = dao.observeAll().asLiveData()
-    val total: LiveData<Double> = accounts.map { l -> l.sumOf { CurrencyRates.toBase(it.balance, it.currency) } }
-    val savingsTotal: LiveData<Double> = accounts.map { l ->
+
+    // итоги пересчитываются и при обновлении курсов
+    private val converted = repo.accountsWithRates.asLiveData()
+    val total: LiveData<Double> = converted.map { l -> l.sumOf { CurrencyRates.toBase(it.balance, it.currency) } }
+    val savingsTotal: LiveData<Double> = converted.map { l ->
         l.filter { it.savings }.sumOf { CurrencyRates.toBase(it.balance, it.currency) }
     }
     val listEmpty: LiveData<Boolean> = accounts.map { it.isEmpty() }
