@@ -1,8 +1,11 @@
 package com.example.financeapp.data
 
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+
 /**
- * Курсы валют.
- * достаточно реализовать [refreshFromNetwork] и вызвать [update].
+ * Актуальные курсы в памяти. Сначала — локальные приблизительные значения,
+ * затем их заменяют кэш и данные из сети (см. [RatesRepository]).
  */
 object CurrencyRates {
     const val BASE = "RUB"
@@ -16,8 +19,13 @@ object CurrencyRates {
         "CNY" to 12.5, "GBP" to 115.0, "KZT" to 0.19
     )
 
-    fun update(newRates: Map<String, Double>) {
+    private val _updatedAt = MutableStateFlow(0L)
+    /** Время последнего обновления курсов (0 — используются встроенные). Подписчики пересчитывают суммы. */
+    val updatedAt: StateFlow<Long> = _updatedAt
+
+    fun update(newRates: Map<String, Double>, timestamp: Long) {
         rubPerUnit = rubPerUnit + newRates
+        _updatedAt.value = timestamp
     }
 
     fun convert(amount: Double, from: String, to: String): Double {
@@ -27,7 +35,4 @@ object CurrencyRates {
     }
 
     fun toBase(amount: Double, from: String): Double = convert(amount, from, BASE)
-
-    /** TODO: запрос к API валютных курсов. true — курсы обновлены.  Пока что не доделал*/
-    suspend fun refreshFromNetwork(): Boolean = false
 }
