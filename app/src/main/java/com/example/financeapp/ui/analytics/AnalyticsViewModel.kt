@@ -8,7 +8,9 @@ import androidx.lifecycle.map
 import com.example.financeapp.FinanceApp
 import com.example.financeapp.util.Dates
 import com.example.financeapp.util.Fmt
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
 
 data class CategoryStat(val category: String, val amount: Double, val percent: Int)
 
@@ -33,7 +35,8 @@ class AnalyticsViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 .sortedByDescending { it.amount }
             AnalyticsState(incomes.sumOf { it.amount }, total, stats)
-        }.asLiveData()
+        }.flowOn(Dispatchers.Default) // агрегация не на главном потоке
+            .asLiveData()
 
     val stats: LiveData<List<CategoryStat>> = state.map { it.stats }
     val listEmpty: LiveData<Boolean> = state.map { it.stats.isEmpty() }
