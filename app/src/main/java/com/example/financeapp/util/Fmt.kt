@@ -19,6 +19,7 @@ object Fmt {
         maximumFractionDigits = 4
     }
     private val dateFormat get() = SimpleDateFormat("d MMM yyyy", ru)
+    private val dateTimeFormat get() = SimpleDateFormat("d MMM, HH:mm", ru)
 
     @JvmStatic fun money(value: Double): String = moneyFormat.format(value) + " ₽"
 
@@ -26,6 +27,8 @@ object Fmt {
         moneyFormat.format(value) + " " + currency
 
     @JvmStatic fun rate(value: Double): String = rateFormat.format(value)
+
+    @JvmStatic fun dateTime(millis: Long): String = dateTimeFormat.format(Date(millis))
 
     @JvmStatic fun date(millis: Long): String = dateFormat.format(Date(millis))
 
