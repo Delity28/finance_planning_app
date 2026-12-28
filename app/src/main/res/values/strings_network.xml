@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="converter_refresh_ok">Курсы обновлены</string>
+    <string name="converter_refresh_failed">Не удалось обновить курсы. Проверьте интернет</string>
+    <string name="converter_rates_local">Используются локальные приблизительные курсы</string>
+    <string name="converter_updated_fmt">Курсы обновлены: %1$s</string>
+
+    <string name="settings_region">Регион</string>
+    <string name="settings_region_hint">Код страны (RU, US, DE…)</string>
+    <string name="settings_region_helper">Определяет базовую валюту запроса курсов</string>
+    <string name="settings_region_save">Сохранить и обновить курсы</string>
+    <string name="settings_region_saved">Регион сохранён, курсы обновлены</string>
+    <string name="settings_region_unknown">Неизвестный регион. Примеры: RU, US, DE, GB, CN, KZ</string>
+</resources>
