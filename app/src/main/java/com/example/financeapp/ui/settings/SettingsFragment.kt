@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.example.financeapp.R
 import com.example.financeapp.databinding.FragmentSettingsBinding
+import com.google.android.material.snackbar.Snackbar
 
 class SettingsFragment : Fragment() {
 
@@ -32,6 +33,17 @@ class SettingsFragment : Fragment() {
         binding.themeToggle.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (!isChecked) return@addOnButtonCheckedListener
             modeToButton.entries.firstOrNull { it.value == checkedId }?.let { vm.setThemeMode(it.key) }
+        }
+
+        binding.etRegion.setText(vm.region)
+        vm.loading.observe(viewLifecycleOwner) { loading ->
+            binding.regionProgress.visibility = if (loading) View.VISIBLE else View.GONE
+            binding.btnSaveRegion.isEnabled = !loading
+        }
+        binding.btnSaveRegion.setOnClickListener {
+            vm.saveRegion(binding.etRegion.text.toString()) { message ->
+                if (_binding != null) Snackbar.make(binding.root, message, Snackbar.LENGTH_SHORT).show()
+            }
         }
     }
 
